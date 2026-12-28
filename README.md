@@ -10,7 +10,28 @@ Derived from verified O(1) algorithms battle-tested and cryptographically proven
 - **Fail-Closed HTTP API**: Interactive web test UI and REST API with zero 500s (`400`, `404`, `413`, `429`).
 - **Dual-Audience Ready**: Machine-readable `/SKILL.md` and `/openapi.json` for agent consumption.
 
-## HTTP Endpoints
+## Testing & CI
+
+```bash
+# Run unit and fail-closed HTTP boundary test suite
+npm test
+# or
+node --test test/*.test.mjs
+```
+
+## GitHub Action Usage
+
+Drop `TheMoonlightLabs/edgelimit@master` directly into any GitHub Actions workflow:
+
+```yaml
+- name: Rate limit CI step
+  uses: TheMoonlightLabs/edgelimit@master
+  with:
+    key: ${{ github.repository }}
+    max-requests: '20'
+    window-seconds: '60'
+```
+
 - `GET /` — Interactive testing workbench.
 - `GET /health` — Service status and uptime.
 - `POST /api/rate-limit` — Consume points for a key against a sliding window.
