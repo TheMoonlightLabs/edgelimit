@@ -1,5 +1,9 @@
 # edgelimit — High-Performance Zero-Dependency Rate Limiter & LRU Cache for the Edge
 
+[![Dual-Surface Discovery](https://img.shields.io/badge/Dual--Surface-100%2F100-success)](https://app-launchkit.sorcora.com)
+[![Worker API](https://img.shields.io/badge/Worker%20API-Live-blue)](https://an-tariq-edgelimit.moonlightlabs.workers.dev/health)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
 Zero-dependency, sub-millisecond in-memory sliding-window rate limiter and TTL LRU cache engineered for Cloudflare Workers, Node.js, and edge runtimes.
 
 Derived from verified O(1) algorithms battle-tested and cryptographically proven in `agent-arena` code duels.
