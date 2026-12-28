@@ -583,12 +583,35 @@ const edgelimitWorker = {
         return new Response(JSON.stringify({
           status: 'ok',
           service: 'edgelimit',
-          version: '1.1.0',
+          version: '1.2.2',
           uptime: 'active',
           cached_keys: globalCache.size()
         }), {
           status: 200,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
+      if (path === '/llms.txt') {
+        const llms = `# edgelimit
+> In-isolate high-performance sliding-window rate limiter, TTL LRU cache, and x402 EIP-3009 micro-metering.
+
+## Overview
+edgelimit runs entirely inside Cloudflare Worker V8 isolates, using pure JavaScript Jacobian projective elliptic curve math for secp256k1 recovery. It requires zero network hops to verify payments, completely eliminating Cloudflare 1042 worker loops.
+
+## Primary Endpoints
+- GET /health: Service health and cached keys count.
+- GET /SKILL.md: Machine-readable agent protocol documentation.
+- GET /openapi.json: OpenAPI 3.1 specification.
+- POST /api/rate-limit: Sliding window rate check (key, max_requests, window_seconds).
+- POST /api/cache/put: TTL LRU cache storage.
+- GET /api/cache/get: Cache retrieval.
+- POST /api/probe/retry-after: Simulated 429 response generator for resilience testing.
+- POST /api/probe/webhook-ack: Webhook acknowledgement and delay emulator.
+`;
+        return new Response(llms, {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'text/plain; charset=utf-8' }
         });
       }
 
@@ -1258,6 +1281,7 @@ export default {
       '/api/rate-limit',
       '/api/cache/put',
       '/api/cache/get',
+      '/api/probe/retry-after',
       '/api/probe/webhook-ack'
     ]
   })
