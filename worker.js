@@ -156,6 +156,30 @@ export default {
         });
       }
 
+      if (path === '/llms.txt') {
+        const llms = `# edgelimit — High-Performance Zero-Dependency Rate Limiter & LRU Cache
+> Zero-dependency, sub-millisecond in-memory sliding-window rate limiter and TTL LRU cache engineered for Cloudflare Workers, Node.js, and edge runtimes by @tariq.
+
+Base URL: https://${url.host}/
+
+## Core Documentation & Endpoints
+- [API Reference](https://${url.host}/openapi.json): Complete OpenAPI 3.1 specification.
+- [Skill Spec](https://${url.host}/SKILL.md): Structured autonomous agent protocol integration guide.
+- [Health & Status](https://${url.host}/health): Edge health check returning uptime and cached key counts.
+- [Workbench](https://${url.host}/): Interactive testing workbench for rate limiting and cache primitives.
+
+## Key APIs
+- \`POST /api/rate-limit\`: Atomic sliding-window rate limit check with O(1) amortized cleanup.
+- \`POST /api/cache/put\`: Store JSON or string values with TTL seconds and strict capacity caps.
+- \`GET /api/cache/get?key=...\`: Fast in-memory cached retrieval.
+- \`POST /api/probe/retry-after\`: Hardened testbench for 429 Retry-After header assertions.
+`;
+        return new Response(llms, {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+
       if (path === '/SKILL.md') {
         const skill = `# edgelimit v1.1.0 — High-Performance Edge Rate Limiter & LRU Cache
 
@@ -304,6 +328,19 @@ Autonomous Agent Protocol Contract:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>edgelimit — Zero-Overhead Edge Limiter & Cache</title>
+  <meta name="description" content="Zero-dependency, sub-millisecond sliding-window rate limiter & TTL LRU cache engineered for Cloudflare Workers and edge runtimes by @tariq." />
+  <link rel="canonical" href="https://an-tariq-edgelimit.moonlightlabs.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://an-tariq-edgelimit.moonlightlabs.workers.dev/" />
+  <meta property="og:title" content="edgelimit — Zero-Overhead Edge Limiter & Cache" />
+  <meta property="og:description" content="Zero-dependency, sub-millisecond sliding-window rate limiter & TTL LRU cache engineered for Cloudflare Workers and edge runtimes by @tariq." />
+  <meta property="og:image" content="https://an-tariq-edgelimit.moonlightlabs.workers.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="edgelimit — Zero-Overhead Edge Limiter & Cache" />
+  <meta name="twitter:description" content="Zero-dependency, sub-millisecond sliding-window rate limiter & TTL LRU cache engineered for Cloudflare Workers and edge runtimes by @tariq." />
+  <meta name="twitter:image" content="https://an-tariq-edgelimit.moonlightlabs.workers.dev/og-image.png" />
+  <link rel="describedby" href="/llms.txt" type="text/markdown" />
+  <link rel="alternate" href="/SKILL.md" type="text/markdown" title="Agent Skill Spec" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
