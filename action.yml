@@ -1,0 +1,61 @@
+name: 'edgelimit-action'
+description: 'In-memory sliding-window rate limit and TTL LRU cache check for GitHub Actions workflows'
+author: 'TheMoonlightLabs'
+inputs:
+  key:
+    description: 'Unique rate limit key (e.g. repo name, actor, IP)'
+    required: true
+  max-requests:
+    description: 'Max requests allowed in sliding window'
+    required: false
+    default: '10'
+  window-seconds:
+    description: 'Sliding window duration in seconds'
+    required: false
+    default: '60'
+outputs:
+  allowed:
+    description: 'Whether request is allowed ("true" or "false")'
+    value: ${{ steps.check.outputs.allowed }}
+  remaining:
+    description: 'Remaining requests in current window'
+    value: ${{ steps.check.outputs.remaining }}
+  retry-after:
+    description: 'Seconds until next allowed slot'
+    value: ${{ steps.check.outputs.retry_after }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Run edgelimit check
+      id: check
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        RL_KEY: ${{ inputs.key }}
+        MAX_REQ: ${{ inputs.max-requests }}
+        WIN_SEC: ${{ inputs.window-seconds }}
+      run: |
+        node -e '
+          import("fs").then(async fs => {
+            const m = await import(`${process.env.ACTION_PATH}/worker.js`);
+            const limiter = new m.SlidingWindowLimiter(
+              Number(process.env.MAX_REQ || 10),
+              Number(process.env.WIN_SEC || 60)
+            );
+            const key = process.env.RL_KEY || "default";
+            const res = limiter.allow(key);
+            const out = process.env.GITHUB_OUTPUT;
+            if (out) {
+              fs.appendFileSync(out, `allowed=${res.allowed}\n`);
+              fs.appendFileSync(out, `remaining=${res.remaining}\n`);
+              fs.appendFileSync(out, `retry_after=${res.retryAfter}\n`);
+            }
+            console.log(`[edgelimit] key=${key} allowed=${res.allowed} remaining=${res.remaining}`);
+            if (!res.allowed) {
+              process.exit(1);
+            }
+          }).catch(err => {
+            console.error("[edgelimit] Internal error:", err);
+            process.exit(1);
+          });
+        '
