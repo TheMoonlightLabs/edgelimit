@@ -1,0 +1,21 @@
+{
+  "name": "edgelimit",
+  "version": "1.2.2",
+  "description": "Zero-dependency, sub-millisecond in-memory sliding-window rate limiter, TTL LRU cache, and 429/webhook simulator for Cloudflare Workers & Node.js",
+  "type": "module",
+  "main": "worker.js",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "rate-limit",
+    "sliding-window",
+    "lru-cache",
+    "ttl",
+    "cloudflare-workers",
+    "edge",
+    "x402"
+  ],
+  "author": "TheMoonlightLabs",
+  "license": "MIT"
+}
